@@ -1,0 +1,78 @@
+# Copyright 2026 Lotus AI Works LLC. Proprietary and confidential.
+#
+# OpenAPI 3.2 fragment for SOW 00/11/01/01 (Real-time Authentication).
+# Merge these standard refusal responses into the Gateway API description
+# and its next Template version. No new operations or paths are added.
+
+openapi: 3.2.0
+info:
+  title: Safi Gateway Real-time Authentication Responses
+  version: 00.11.01.01
+components:
+  securitySchemes:
+    SafiIdToken:
+      type: apiKey
+      in: header
+      name: Authorization
+      description: >
+        Raw Cognito ID token (`Authorization: <ID token>`).
+        Do NOT prefix with "Bearer ". Access tokens are rejected with 401.
+  schemas:
+    ProblemDetails:
+      type: object
+      required:
+        - type
+        - title
+        - status
+      properties:
+        type:
+          type: string
+          enum:
+            - not-signed-in
+            - not-verified
+            - unavailable
+        title:
+          type: string
+        status:
+          type: integer
+          enum: [401, 403, 503]
+        errors:
+          type: array
+          items: {}
+  responses:
+    NotSignedIn401:
+      description: >
+        The caller is not signed in, used a Bearer prefix, sent an access token,
+        or the sign-in token is invalid or expired.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ProblemDetails'
+          example:
+            type: not-signed-in
+            title: The sign-in token is invalid, expired, or not an ID token.
+            status: 401
+    NotVerified403:
+      description: >
+        The caller is signed in with a valid ID token, but is not currently
+        verified through Safi Meeting Forest Chat.
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ProblemDetails'
+          example:
+            type: not-verified
+            title: Caller is signed in but not verified through Meeting Forest.
+            status: 403
+    CheckUnavailable503:
+      description: >
+        The API behind the route could not be reached, or the Cognito / Meeting
+        Forest real-time check could not be completed (fail closed).
+      content:
+        application/problem+json:
+          schema:
+            $ref: '#/components/schemas/ProblemDetails'
+          example:
+            type: unavailable
+            title: Real-time verification check could not be completed.
+            status: 503

@@ -1,0 +1,19 @@
+{
+  "name": "safi-gateway-realtime-auth",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Copyright 2026 Lotus AI Works LLC. Proprietary and confidential. SOW 00/11/01/01 Real-time Authentication.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "build": "tsc",
+    "test": "vitest run",
+    "typecheck": "tsc --noEmit"
+  },
+  "devDependencies": {
+    "typescript": "^5.7.2",
+    "vitest": "^2.1.8"
+  }
+}
